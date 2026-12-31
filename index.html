@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rosolini 3D</title>
+<meta name="description" content="Il nostro paese ricostruito in 3D, per chi vive qui e per chi è lontano. È in costruzione: seguici e manda la foto della tua via.">
+<meta property="og:title" content="Rosolini 3D">
+<meta property="og:description" content="Il nostro paese ricostruito in 3D, per chi vive qui e per chi è lontano. È in costruzione: seguici e manda la foto della tua via.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="canonical" href="https://rosolini3d.netlify.app/">
+<meta property="og:url" content="https://rosolini3d.netlify.app/">
+<meta property="og:image" content="https://rosolini3d.netlify.app/assets/images/condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosolini 3D: Piazza Garibaldi e la Chiesa Madre al tramonto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5a3448">
+<link rel="icon" href="./assets/icons/icona.svg" type="image/svg+xml">
+<link rel="preload" as="image" type="image/webp" href="./assets/images/piazza-alto.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" type="image/webp" href="./assets/images/piazza-largo.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="./css/stile.css">
+<link rel="stylesheet" href="./css/home.css">
+<script src="./js/preferenze.js"></script>
+</head>
+<body class="home">
+<div class="sfondo" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1"></video></div>
+<main>
+<img class="stemma" src="./assets/images/home-stemma.webp" width="400" height="572" alt="Stemma con l'aquila, la torre in versione 3D e la data 1712" fetchpriority="high">
+<div class="titolo">
+<h1><img src="./assets/images/home-titolo.webp" width="784" height="208" alt="Rosolini 3D. Per chi vive qui e per chi è lontano"></h1>
+<p><strong>Versione 0.1</strong> Paese in costruzione</p>
+</div>
+<div class="entra">
+<a class="esplora" href="./citta/"><img src="./assets/images/home-esplora.webp" width="494" height="174" alt="Esplora Rosolini in 3D"></a>
+</div>
+<nav aria-label="Principale">
+<a href="./sindaci.html" data-popup="Sindaci"><img src="./assets/images/home-sindaci.webp" width="168" height="171" alt=""><span>Sindaci</span></a>
+<a href="./storia.html" data-popup="Storia"><img src="./assets/images/home-storia.webp" width="168" height="171" alt=""><span>Storia</span></a>
+<a href="./curiosita.html" data-popup="Fatti curiosi"><img src="./assets/images/home-curiosita.webp" width="168" height="171" alt=""><span>Fatti curiosi</span></a>
+<a href="./shops.html" data-popup="Shops"><img src="./assets/images/home-shops.webp" width="168" height="171" alt=""><span>Shops</span></a>
+<a class="regola" href="./impostazioni.html" data-popup="Impostazioni"><img src="./assets/images/home-impostazioni.webp" width="168" height="171" alt=""><span>Impostazioni</span></a>
+</nav>
+<div class="inviti">
+<a class="foto" aria-label="Manda la foto della tua via" href="https://rosolini3d-modulo-foto.netlify.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-2.500h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>Foto della tua via</a>
+</div>
+<div class="seguici">
+<a class="social" href="https://www.instagram.com/rosolini3d" aria-label="Instagram: @rosolini3d"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+<a class="social" href="https://www.facebook.com/rosolini3d" aria-label="Facebook: Rosolini 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.4c0-1.1.5-1.9 2-1.9h1.6V2.600q-1-.1-2.300-.1c-2.600 0-4.300 1.600-4.300 4.500v2.500H8V13h3v8"/></svg></a>
+</div>
+</main>
+<footer>
+<p>Sito indipendente, non del Comune · Mappe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="./fonti.html">altre fonti</a> · <a href="./privacy.html">Privacy</a></p>
+</footer>
+<dialog id="popup" aria-labelledby="popup-titolo">
+<div class="testata"><p id="popup-titolo"></p><button type="button" class="chiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="corpo" tabindex="-1"></div>
+</dialog>
+<script src="./js/home.js"></script>
+<script src="./js/impostazioni.js"></script>
+<script src="./js/popup.js"></script>
+<script type="module" src="./js/protezione.js"></script>
+</body>
+</html>

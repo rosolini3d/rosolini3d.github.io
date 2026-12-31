@@ -1,0 +1,96 @@
+/* Home: tre zone e un solo asse. In alto stemma e nome, al centro Esplora, in basso il menu in fila e i due inviti. Social nell'angolo. */
+.home{min-height:100svh;display:flex;flex-direction:column;background:#5a3448;color:#fff6e6;overflow-x:hidden}
+.sfondo{position:fixed;inset:0;z-index:-1;background:#c98468 url(../assets/images/piazza-alto.webp) 50% 60%/cover}
+.sfondo video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;opacity:0;transition:opacity .8s}
+.sfondo video.pronto{opacity:1}
+.sfondo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(52 22 44/.6),rgb(52 22 44/.38) 36%,transparent 54%,rgb(30 14 10/.55) 72%,rgb(30 14 10/.92) 92%)}
+.home main{flex:1;position:relative;max-width:none;width:100%;padding:calc(16px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(16px,1fr) auto auto auto;justify-items:center}
+.home>main img{border-radius:0;width:100%;height:auto}
+.home>main>.stemma{width:auto;height:min(22svh,54vw);filter:drop-shadow(0 6px 14px rgb(30 10 10/.5))}
+.titolo{width:min(76vw,38svh,460px);margin-top:6px;text-align:center}
+.home>main h1{margin:0;filter:drop-shadow(0 2px 5px rgb(40 14 20/.8))}
+.titolo p{margin:8px auto 0;max-width:none;font-size:.9rem;line-height:1.4;white-space:nowrap;text-shadow:0 1px 3px #2a0f1c,0 0 8px #2a0f1c}
+.titolo strong{display:inline-block;margin-right:6px;padding:0 10px;border-radius:999px;background:#ffd58a;color:#3a1a0c;text-shadow:none}
+.entra{grid-row:4;display:grid;justify-items:center}
+.esplora{display:block;width:min(66vw,32svh,320px);min-width:190px;border-radius:999px;filter:drop-shadow(0 4px 12px rgb(20 8 4/.55))}
+.arrivo{width:auto;padding:8px 30px;background:#5a2a18;border:2px solid #c08a5a;color:#fff6e6;text-align:center;text-decoration:none;line-height:1.3}
+.arrivo strong{display:block;font-size:1.5rem;letter-spacing:.03em}
+#velo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:#000;color:#fff;font-size:1.5rem;font-weight:700}
+#velo:popover-open{display:grid;place-items:center}
+.home img,.home video{-webkit-touch-callout:none}
+.home svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home nav{grid-row:5;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;width:100%;max-width:560px;margin-top:clamp(14px,3svh,32px)}
+.home nav a{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:48px;color:inherit;text-align:center;text-decoration:none;font-size:clamp(.74rem,3.2vw,1rem);font-weight:600;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 3px #1c0c06,0 0 8px #1c0c06}
+.home nav img{width:min(13vw,8svh,68px)}
+.inviti{grid-row:6;display:grid;width:min(100%,300px);margin-top:clamp(14px,2.6svh,28px)}
+.inviti a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 8px;border:1.5px solid #ffd58a;border-radius:999px;font-weight:600;font-size:clamp(.84rem,3.6vw,1rem);line-height:1.2;text-align:center;text-decoration:none}
+.foto{background:#ffd58a;color:#3a1a0c}
+.seguici{position:absolute;top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:grid;gap:8px}
+.social{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgb(46 22 16/.5);color:#fff6e6}
+.home :is(.esplora,nav img,.foto,.social){transition:transform .18s,filter .18s}
+.home :is(.esplora,.foto,.social):hover,.home nav a:hover img{transform:translateY(-2px);filter:brightness(1.15)}
+.home :is(.esplora,nav a,.foto,.social):active{transform:scale(.97)}
+.home :focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+.home>footer{max-width:none;width:100%;padding:8px 12px max(8px,env(safe-area-inset-bottom));border:0;text-align:center;color:#ecdcc6;font-size:.75rem;line-height:1.35}
+.home>footer p{margin:0 auto;max-width:none}
+.home>footer a{color:inherit;display:inline-block;padding:6px 1px;text-underline-offset:3px}
+
+@media(min-width:600px) and (max-aspect-ratio:4/5){ /* tablet in verticale */
+.sfondo{background-position:50% 15%}.sfondo video{object-position:50% 15%}
+.home>main>.stemma{height:26svh}
+.titolo p,.home nav a,.inviti a{font-size:1.1rem}
+.home nav img{width:84px}.home nav{max-width:700px}
+}
+@media(min-aspect-ratio:4/5){ /* computer */
+.sfondo{background-image:url(../assets/images/piazza-largo.webp);background-position:0 50%}
+.sfondo video{object-position:0 50%}
+.sfondo::after{background:radial-gradient(40% 62% at 50% 34%,rgb(58 20 34/.62),transparent),linear-gradient(transparent 48%,rgb(30 14 10/.6) 72%,rgb(30 14 10/.93) 94%)}
+.home main{padding-top:max(20px,4svh);grid-template-rows:auto auto minmax(12px,1fr) auto minmax(12px,1fr) auto auto}
+.home>main>.stemma{height:min(30svh,380px)}
+.titolo{width:min(46vw,50svh,480px)}
+.titolo p{font-size:1rem}
+.esplora:not(.arrivo){width:min(34vw,36svh,320px)}
+.home nav{grid-row:6;margin-top:0}.inviti{grid-row:7}
+.seguici{top:20px;right:24px;display:flex}
+}
+@media(min-aspect-ratio:4/5) and (max-height:520px){ /* telefono in orizzontale: a sinistra il nome, a destra i comandi */
+.sfondo::after{background:linear-gradient(90deg,rgb(52 22 34/.45),rgb(38 18 14/.72))}
+.home main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto auto auto 1fr;align-items:center;gap:10px 20px;padding-top:8px}
+.home>main>.stemma{grid-column:1;grid-row:1/4;align-self:end;height:46svh}
+.titolo{grid-column:1;grid-row:4/6;align-self:start;width:min(36vw,62svh);margin:0}
+.titolo p{margin-top:2px;font-size:.8rem}
+.entra{grid-column:2;grid-row:2}.esplora:not(.arrivo){width:min(28vw,48svh);min-width:150px}
+.arrivo{padding:4px 24px}.arrivo strong{font-size:1.15rem}
+.home nav{grid-column:2;grid-row:3}.home nav a{font-size:.78rem}.home nav img{width:min(15svh,54px)}
+.inviti{grid-column:2;grid-row:4;margin:0}.inviti a{min-height:44px;font-size:.84rem}
+.seguici{top:6px}
+.home>footer{padding-block:0 4px}.home>footer a{padding-block:4px}
+}
+@media(max-width:480px) and (max-aspect-ratio:4/5){[data-testo=grande] .home nav{grid-template-columns:repeat(3,1fr);row-gap:8px}[data-testo=grande] .home nav a{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.home *{transition:none!important}}
+
+/* Popup: vetro scuro, la piazza si intravede sfocata. I colori delle pagine diventano chiari su scuro. */
+#popup{--testo:#fdf3e2;--tenue:#ecd9bd;--linea:rgb(255 224 178/.2);--ruggine:#ffd08a;width:min(820px,calc(100vw - 40px));max-width:none;height:fit-content;max-height:min(84dvh,920px);padding:0;border:1px solid rgb(255 226 184/.32);border-radius:26px;background:linear-gradient(165deg,rgb(66 30 36/.5),rgb(34 15 15/.66));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:var(--testo);box-shadow:0 30px 80px rgb(16 4 6/.5),inset 0 1px 0 rgb(255 240 214/.22);overflow:hidden}
+#popup[open]{display:flex;flex-direction:column}
+#popup::backdrop{background:rgb(40 16 20/.24);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.testata{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 12px 32px;border-bottom:1px solid var(--linea)}
+.testata p{margin:0;font-size:1.35rem;font-weight:650;letter-spacing:-.01em;color:#ffe3b3}
+.chiudi{display:grid;place-items:center;width:46px;height:46px;flex:none;padding:0;border:1px solid rgb(255 226 184/.3);border-radius:50%;background:rgb(255 236 206/.1);color:#fff6e6;cursor:pointer;transition:background .18s}
+.chiudi:hover{background:rgb(255 236 206/.24)}
+.corpo{overflow-y:auto;overscroll-behavior:contain;padding:24px 32px max(36px,env(safe-area-inset-bottom));outline:none;scrollbar-width:thin;scrollbar-color:rgb(255 226 184/.35) transparent}
+.home .corpo:focus-visible{outline:none}
+.home .corpo :focus-visible{outline-color:#ffd08a}
+.corpo h1{font-size:clamp(1.4rem,3.6vw,1.85rem);font-weight:650;letter-spacing:-.015em}
+.corpo :is(h2,h3){scroll-margin-top:4px;outline:none}
+.corpo h2{color:#ffe3b3;font-size:clamp(1.2rem,3vw,1.45rem);font-weight:650}
+.corpo :is(p,li,blockquote,.indice){max-width:none}
+.corpo th{background:rgb(255 226 184/.12);color:#ffe3b3}
+.corpo :is(.tabella,.indice,blockquote,#preferenze details){border-color:var(--linea);border-radius:14px;background:rgb(255 236 206/.07)}
+.corpo #preferenze :is(details,fieldset){max-width:none}
+.corpo li::marker{color:#e0ac6a}
+@media(prefers-reduced-motion:no-preference){#popup[open]{animation:sali .28s cubic-bezier(.2,.8,.3,1)}#popup[open]::backdrop{animation:vela .28s ease-out}@keyframes sali{from{opacity:0;transform:translateY(14px) scale(.985)}}@keyframes vela{from{opacity:0}}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#popup{background:rgb(52 26 26/.94)}}
+@media(max-width:760px){#popup{width:calc(100vw - 24px);max-height:88dvh;border-radius:22px}.corpo{padding:18px 18px 28px}.testata{padding:10px 10px 10px 20px}}
+
+/* targhetta di chi ospita il sito, in basso a destra */
+@media(max-width:760px){.etichetta .home>footer{padding-bottom:54px}}

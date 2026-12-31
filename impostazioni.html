@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Impostazioni – Rosolini 3D</title>
+<meta name="description" content="Musica, effetti sonori, visuale, personaggio e qualità grafica di Rosolini 3D.">
+<meta property="og:title" content="Impostazioni – Rosolini 3D">
+<meta property="og:description" content="Musica, effetti sonori, visuale, personaggio e qualità grafica di Rosolini 3D.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="canonical" href="https://rosolini3d.netlify.app/impostazioni.html">
+<meta property="og:url" content="https://rosolini3d.netlify.app/impostazioni.html">
+<meta property="og:image" content="https://rosolini3d.netlify.app/assets/images/condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosolini 3D: Piazza Garibaldi e la Chiesa Madre al tramonto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icons/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/stile.css">
+<script src="./js/preferenze.js"></script>
+</head>
+<body class="interna">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header>
+<a class="nome" href="./"><img src="./assets/images/home-stemma.webp" width="400" height="572" alt="">Rosolini 3D</a>
+<nav aria-label="Principale"><ul><li><a href="./sindaci.html">Sindaci</a></li><li><a href="./storia.html">Storia</a></li><li><a href="./curiosita.html">Fatti curiosi</a></li><li><a href="./shops.html">Shops</a></li><li><a href="./impostazioni.html" aria-current="page">Impostazioni</a></li></ul></nav>
+</header>
+<main id="contenuto">
+<h1>Impostazioni</h1>
+<p class="guida">Si salvano da sole su questo dispositivo e valgono anche dentro il paese in 3D.</p>
+<form id="preferenze">
+<details name="scelte" open><summary>Musica e suoni</summary>
+<fieldset><legend>Musica</legend>
+<label><input type="radio" name="musica" value="no"> Spenta</label>
+<label><input type="radio" name="musica" value="si"> Accesa</label>
+<label class="cursore">Volume della musica <output></output><input type="range" name="volumeMusica" min="0" max="100" step="5" data-unita="%"></label></fieldset>
+<fieldset><legend>Effetti sonori nel paese</legend>
+<label><input type="radio" name="effetti" value="no"> Spenti</label>
+<label><input type="radio" name="effetti" value="si"> Accesi</label>
+<label class="cursore">Volume degli effetti <output></output><input type="range" name="volumeEffetti" min="0" max="100" step="5" data-unita="%"></label></fieldset>
+</details>
+<details name="scelte"><summary>Visuale</summary>
+<fieldset><legend>Come guardi</legend>
+<label><input type="radio" name="vista" value="terza"> Terza persona <small>Vedi il tuo personaggio</small></label>
+<label><input type="radio" name="vista" value="prima"> Prima persona <small>Vedi con i suoi occhi</small></label>
+<label class="cursore" data-se="vista=prima personaggio=uomo,donna,cane">Altezza degli occhi <output></output><input type="range" name="occhi" min="40" max="220" step="5" data-unita=" cm"></label></fieldset>
+<fieldset><legend>Personaggio</legend>
+<label><input type="radio" name="personaggio" value="uomo"> Uomo</label>
+<label><input type="radio" name="personaggio" value="donna"> Donna</label>
+<label><input type="radio" name="personaggio" value="cane"> Cane</label>
+<label><input type="radio" name="personaggio" value="cavallo"> Cavallo</label>
+<label class="cursore" data-se="personaggio=uomo,donna">Altezza <output></output><input type="range" name="altezza" min="120" max="210" step="1" data-unita=" cm"></label>
+<label class="cursore" data-se="personaggio=cane">Altezza del cane <output></output><input type="range" name="altezzaCane" min="25" max="90" step="5" data-unita=" cm"></label>
+<label class="cursore" data-se="personaggio=cavallo">Altezza del cavallo al garrese <output></output><input type="range" name="altezzaCavallo" min="120" max="180" step="1" data-unita=" cm"></label></fieldset>
+<fieldset data-se="personaggio=uomo,donna"><legend>Come ti muovi</legend>
+<label><input type="radio" name="mezzo" value="piedi"> A piedi</label>
+<label><input type="radio" name="mezzo" value="monopattino"> Monopattino</label>
+<label><input type="radio" name="mezzo" value="bici"> Bicicletta</label>
+<label><input type="radio" name="mezzo" value="cavallo"> A cavallo</label>
+<label><input type="radio" name="mezzo" value="auto"> In auto</label></fieldset>
+<fieldset><legend>Quando voli</legend>
+<label><input type="radio" name="vistaVolo" value="uccello"> Vedi un uccello</label>
+<label><input type="radio" name="vistaVolo" value="prima"> Prima persona</label></fieldset>
+</details>
+<details name="scelte"><summary>Qualità grafica</summary>
+<fieldset><legend>Dettaglio del paese in 3D</legend>
+<label><input type="radio" name="grafica" value="auto"> Automatica <small>Si adatta al dispositivo e alla connessione</small></label>
+<label><input type="radio" name="grafica" value="bassa"> Bassa <small>Per telefoni meno recenti</small></label>
+<label><input type="radio" name="grafica" value="media"> Media</label>
+<label><input type="radio" name="grafica" value="alta"> Alta <small>Per computer potenti</small></label></fieldset>
+</details>
+<details name="scelte"><summary>Sfondo e testo</summary>
+<fieldset><legend>Sfondo della home</legend>
+<label><input type="radio" name="sfondo" value="si"> In movimento</label>
+<label><input type="radio" name="sfondo" value="no"> Fermo <small>Consuma meno dati e batteria</small></label></fieldset>
+<fieldset><legend>Grandezza del testo</legend>
+<label><input type="radio" name="testo" value="normale"> Normale</label>
+<label><input type="radio" name="testo" value="grande"> Grande</label></fieldset>
+</details>
+</form>
+<p id="esito" role="status"></p>
+<noscript><p>Per cambiare le impostazioni serve JavaScript attivo.</p></noscript>
+<script src="./js/impostazioni.js"></script>
+</main>
+<footer>
+<p>Sito indipendente: non è del Comune di Rosolini e non ha valore ufficiale.</p>
+<p>Mappe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps, Microsoft · <a href="https://www.sitr.regione.sicilia.it/licenza-duso/">Regione Siciliana – SITR</a> e Agenzia delle Entrate, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, dati rielaborati.</p>
+<p><a href="./progetto.html">Il progetto 3D</a> · <a href="./fonti.html">Fonti e licenze</a> · <a href="./privacy.html">Privacy</a></p>
+<p>Scrivici: <a href="mailto:rosolini3d@gmail.com">rosolini3d@gmail.com</a> · <a href="https://www.instagram.com/rosolini3d">Instagram</a> · <a href="https://www.facebook.com/rosolini3d">Facebook</a> · <a href="https://rosolini3d-modulo-foto.netlify.app">Manda la foto della tua via</a></p>
+</footer>
+</body>
+</html>

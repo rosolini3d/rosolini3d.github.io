@@ -1,0 +1,63 @@
+/* Pagine di lettura. Colori presi dalle grafiche della home: ruggine, oro, crema. */
+:root{--fondo:#f8f1e4;--testo:#2b1d15;--tenue:#65513f;--linea:#dac8ad;--ruggine:#7d3517;--ferro:#3a2116}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+html[data-testo=grande]{font-size:120%}
+body{margin:0;background:var(--fondo);color:var(--testo);font:1.0625rem/1.65 system-ui,sans-serif}
+.interna header{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:8px max(20px,(100vw - 1040px)/2);background:var(--ferro);color:#fbf3e4}
+nav ul{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;padding:0;list-style:none}
+header a{display:inline-flex;align-items:center;min-height:48px;color:inherit;text-decoration:none}
+nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#d9a756}
+.nome{gap:10px;font-weight:700;font-size:1.1rem}
+.nome img{width:auto;height:52px}
+main,footer{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:var(--ruggine)}
+:focus-visible{outline:3px solid #b5651d;outline-offset:3px;border-radius:2px}
+main{padding-block:36px 56px}
+h1{margin:0 0 16px;font-size:clamp(1.8rem,5.5vw,2.7rem);line-height:1.15;text-wrap:balance}
+h2{margin:2.6rem 0 .6rem;font-size:clamp(1.35rem,3.6vw,1.7rem);line-height:1.25;text-wrap:balance}
+h3{margin:1.8rem 0 .4rem;font-size:1.15rem;line-height:1.3}
+p,li,blockquote{max-width:70ch;overflow-wrap:break-word}
+li{margin-bottom:.55rem}
+ul,ol{padding-left:1.3rem}
+li>ul{margin-top:.5rem}
+hr{margin:2.4rem 0;border:0;border-top:1px solid var(--linea)}
+blockquote{margin:1.4rem 0;padding:.9rem 1.2rem;background:#efe3cc;border-radius:6px}
+blockquote p{margin:0}
+code{font-size:.92em;overflow-wrap:anywhere}
+.tabella{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--linea);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.96rem;line-height:1.45}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+th{background:#efe3cc}
+table:not(:has(th:nth-child(4))){min-width:0}
+@media(max-width:560px){table:not(:has(th:nth-child(4))){font-size:.93rem}table:not(:has(th:nth-child(4))) :is(th,td){padding:10px 8px}}
+tr:last-child td{border-bottom:0}
+.indice{margin:1.6rem 0;padding:.4rem 1.2rem;border:1px solid var(--linea);border-radius:6px;max-width:70ch}
+.indice summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.indice summary::before{content:"+";width:1.2em;color:var(--ruggine);font-weight:700}
+.indice[open] summary::before{content:"–"}
+.indice ul{margin:0 0 .8rem;padding:0;list-style:none}
+.indice li{margin:0}
+.indice a{display:block;padding:7px 0}
+.guida{font-size:1.15rem;color:var(--tenue)}
+figure{margin:28px 0}
+img{display:block;width:100%;height:auto;border-radius:4px}
+[hidden]{display:none!important}
+fieldset{margin:0 0 14px;padding:6px 0 0;border:0;max-width:560px;min-width:0}
+legend{padding:0;font-weight:700}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;min-height:48px;cursor:pointer}
+label small{width:100%;padding-left:34px;margin-top:-10px;padding-bottom:4px;color:var(--tenue);font-size:.92rem}
+input[type=radio],input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:var(--ruggine)}
+.cursore{justify-content:space-between;padding-top:6px}
+.cursore output{font-weight:700}
+input[type=range]{width:100%;height:48px;margin:0;accent-color:var(--ruggine);cursor:pointer}
+#preferenze details{max-width:600px;margin:0 0 10px;border:1px solid var(--linea);border-radius:10px;background:#fffaf0;padding:0 16px}
+#preferenze summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:1.12rem;font-weight:700;cursor:pointer;list-style:none}
+#preferenze summary::-webkit-details-marker{display:none}
+#preferenze summary::after{content:"";width:10px;height:10px;margin:0 6px 5px;border:solid var(--ruggine);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+#preferenze [open]>summary::after{transform:rotate(-135deg);margin-bottom:-5px}
+@media(prefers-reduced-motion:no-preference){#preferenze [open]>fieldset{animation:apri .22s ease-out}@keyframes apri{from{opacity:0;transform:translateY(-6px)}}}
+footer{padding-block:20px 32px;border-top:1px solid var(--linea);font-size:.9rem;color:var(--tenue)}
+footer p{margin:0 0 6px;max-width:none}
+.salta{position:absolute;left:-9999px}
+.salta:focus{left:12px;top:12px;padding:10px 14px;background:#fff;z-index:2}
