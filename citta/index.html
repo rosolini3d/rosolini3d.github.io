@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3a2116">
 <meta name="robots" content="noindex">
-<title>Rosolini 3D · versione 0.1</title>
+<title>Rosolini 3D · versione 0.2</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<link rel="modulepreload" href="codice/main-G7UGS6F5.js">
-<link rel="modulepreload" href="codice/chunk-EXVCULIR.js">
-<link rel="modulepreload" href="codice/chunk-GUF36VL4.js">
-<link rel="modulepreload" href="codice/chunk-DDYL4P7O.js">
+<link rel="modulepreload" href="codice/main-F3QLALXM.js">
+<link rel="modulepreload" href="codice/chunk-G7OW3YIS.js">
+<link rel="modulepreload" href="codice/chunk-LTBDXNXT.js">
+<link rel="modulepreload" href="codice/chunk-I7G5AZ37.js">
+<link rel="modulepreload" href="codice/chunk-VZKVP7SV.js">
 <link rel="modulepreload" href="codice/chunk-WOT6VMZA.js">
-<link rel="modulepreload" href="codice/scelte-U7I7PRKX.js">
-<link rel="preload" as="fetch" crossorigin href="world/base.bin.gz?v=bc6c023043">
-<link rel="preload" as="fetch" crossorigin href="world/case.json.gz?v=a252083213">
-<link rel="preload" as="fetch" crossorigin href="world/world.json.gz?v=30ef652dab">
-<link rel="preload" as="fetch" crossorigin href="world/base.json.gz?v=5cd01ea4cc">
+<link rel="modulepreload" href="codice/scelte-KXDF37RV.js">
+<link rel="preload" as="fetch" crossorigin href="world/base.bin.gz?v=76fb094964">
+<link rel="preload" as="fetch" crossorigin href="world/case.json.gz?v=e7be21ef4e">
+<link rel="preload" as="fetch" crossorigin href="world/world.json.gz?v=eab9b3e7eb">
+<link rel="preload" as="fetch" crossorigin href="world/base.json.gz?v=7f96228858">
 <link rel="preload" as="fetch" crossorigin href="world/fascia.bin.gz?v=57290253d5">
 </head>
 <body>
@@ -40,47 +41,25 @@
     <button id="mode" class="tondo testo" type="button"></button>
   </div>
   <button id="siediti" type="button" hidden><span>Siediti</span></button>
+  <button id="apriCancello" type="button" hidden><span>Apri il cancello</span><kbd>E</kbd></button>
   <button id="parla" type="button" hidden>Tocca per parlare</button>
   <div id="scatti" hidden>Va a scatti? <button value="1" type="button">Usa la grafica leggera</button><button type="button" aria-label="No, lascia così">No</button></div>
   <p id="keys"></p>
-  <p id="firma">Rosolini 3D · <b>versione 0.1</b> · @rosolini3d<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · Regione Siciliana</p>
+  <p id="firma">Rosolini 3D · <b>versione 0.2</b> · @rosolini3d<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · Regione Siciliana</p>
 </div>
 <aside id="pannello" hidden aria-label="Impostazioni">
-  <header><h2>Impostazioni</h2><button id="chiudi" class="x" type="button" aria-label="Chiudi">×</button></header>
-  <details name="voci"><summary>Musica e suoni</summary>
-    <fieldset data-k="musica"><legend>Musica di sottofondo</legend><button value="no">Spenta</button><button value="si">Accesa</button></fieldset>
-    <label>Volume musica <output></output><input type="range" data-k="volumeMusica" min="0" max="100" step="5"></label>
-    <fieldset data-k="effetti"><legend>Effetti sonori</legend><button value="no">Spenti</button><button value="si">Accesi</button></fieldset>
-    <label>Volume effetti <output></output><input type="range" data-k="volumeEffetti" min="0" max="100" step="5"></label>
-  </details>
-  <details name="voci" open><summary>Visuale</summary>
-    <fieldset data-k="vista"><legend>Quando cammini</legend><button value="terza">Terza persona</button><button value="prima">Prima persona</button></fieldset>
-    <label data-se="prima">Altezza degli occhi <output></output><input type="range" data-k="occhi" data-u=" cm" min="40" max="220"></label>
-    <fieldset data-k="personaggio" data-se="terza"><legend>Personaggio</legend><button value="uomo">Uomo</button><button value="donna">Donna</button><button value="cane">Cane</button><button value="cavallo">Cavallo</button></fieldset>
-    <label data-se="umano">Altezza <output></output><input type="range" data-k="altezza" data-u=" cm" min="120" max="210"></label>
-    <label data-se="cane">Altezza del cane <output></output><input type="range" data-k="altezzaCane" data-u=" cm" min="25" max="90"></label>
-    <label data-se="cavallo">Altezza del cavallo al garrese <output></output><input type="range" data-k="altezzaCavallo" data-u=" cm" min="120" max="180"></label>
-    <fieldset data-k="mezzo" data-se="mezzi"><legend>Come ti muovi</legend><button value="piedi">A piedi</button><button value="monopattino">Monopattino</button><button value="bici">Bicicletta</button><button value="cavallo">A cavallo</button><button value="auto">In auto</button></fieldset>
-    <fieldset data-k="autoTipo" data-se="auto"><legend>Che auto</legend><button value="utilitaria">Utilitaria</button><button value="berlina">Berlina</button><button value="suv">SUV</button><button value="furgone">Furgone</button><button value="ape">Ape</button></fieldset>
-    <fieldset data-k="autoColore" data-se="auto"><legend>Colore</legend></fieldset>
-    <fieldset data-k="vistaVolo"><legend>Quando voli</legend><button value="uccello">Uccello</button><button value="prima">Prima persona</button></fieldset>
-  </details>
-  <details name="voci"><summary>Ora e tempo</summary>
-    <fieldset data-k="ora"><legend>Ora del giorno</legend><button value="giorno">Giorno</button><button value="alba">Alba</button><button value="tramonto">Tramonto</button><button value="notte">Notte</button><button value="scorre">Il tempo scorre</button><button value="fissa">Scelgo l’ora</button></fieldset>
-    <label data-se="fissa">Che ora è <output></output><input type="range" data-k="oraFissa" min="0" max="1435" step="5"></label>
-    <fieldset data-k="pioggia"><legend>Pioggia</legend><button value="no">Sereno</button><button value="si">Piove</button></fieldset>
-    <p class="nota">Se il tempo scorre, un giorno intero dura otto minuti.</p>
-  </details>
-  <details name="voci"><summary>Vai a…</summary><div id="places"></div></details>
-  <details name="voci"><summary>Qualità grafica</summary>
-    <fieldset data-k="grafica"><legend id="livello"></legend><button value="auto">Automatica</button><button value="bassa">Bassa</button><button value="media">Media</button><button value="alta">Alta</button></fieldset>
-    <p class="nota">Se va a scatti scegli Bassa. Cambiando, il paese si ricarica e torni dove sei.</p>
-  </details>
-  <details name="voci"><summary>Comandi</summary><p class="nota" id="aiuto"></p></details>
-  <details name="voci"><summary>Il progetto e i crediti</summary>
-    <p class="nota">Rosolini 3D è alla <b>versione 0.1</b>: il paese è in costruzione. Strade, case e rilievo vengono da dati reali; molte facciate, alberi, auto e arredi sono verosimili, non copie esatte. È gratuito, indipendente e non è un sito del Comune. Gli abitanti sono inventati.</p>
+  <header><div role="tablist" aria-label="Impostazioni"><button type="button" role="tab" data-scheda="tu" aria-controls="s-tu"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 20.5c.6-4.6 3.4-7 7.500-7s6.900 2.400 7.500 7"/></svg><span>Tu</span></button><button type="button" role="tab" data-scheda="mezzo" aria-controls="s-mezzo"><svg viewBox="0 0 24 24"><circle cx="5.800" cy="16" r="3.600"/><circle cx="18.200" cy="16" r="3.600"/><path d="M5.800 16 9.500 9h6l2.700 7M9.500 9l3.200 7h-6.900M15.500 9l-.8-3h2.500M8 9h3"/></svg><span>Mezzo</span></button><button type="button" role="tab" data-scheda="vista" aria-controls="s-vista"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><span>Vista</span></button><button type="button" role="tab" data-scheda="cielo" aria-controls="s-cielo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/></svg><span>Cielo</span></button><button type="button" role="tab" data-scheda="suoni" aria-controls="s-suoni"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500zM16 9a4.200 4.200 0 0 1 0 6M18.700 6.300a8 8 0 0 1 0 11.400"/></svg><span>Suoni</span></button><button type="button" role="tab" data-scheda="vai" aria-controls="s-vai"><svg viewBox="0 0 24 24"><path d="M12 21.500s6.500-6.200 6.500-11.500a6.500 6.500 0 0 0-13 0c0 5.300 6.500 11.500 6.500 11.500z"/><circle cx="12" cy="10" r="2.300"/></svg><span>Vai a</span></button><button type="button" role="tab" data-scheda="info" aria-controls="s-info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/></svg><span>Info</span></button></div><button id="chiudi" class="x" type="button" aria-label="Chiudi">×</button></header>
+  <div class="corpo">
+    <section id="s-tu" role="tabpanel" aria-label="Tu"><div data-voci="personaggio razza altezza altezzaCane altezzaCavallo vestiti maglia calzoni"></div></section>
+    <section id="s-mezzo" role="tabpanel" aria-label="Mezzo"><div data-voci="mezzo autoTipo manto auto bici mono"></div></section>
+    <section id="s-vista" role="tabpanel" aria-label="Vista"><div data-voci="vista vistaVolo grafica"></div><p class="nota" id="livello"></p></section>
+    <section id="s-cielo" role="tabpanel" aria-label="Cielo"><div data-voci="ora oraFissa pioggia"></div><p class="nota">Se il tempo scorre, un giorno intero dura otto minuti.</p></section>
+    <section id="s-suoni" role="tabpanel" aria-label="Suoni"><div data-voci="musica volumeMusica effetti volumeEffetti"></div></section>
+    <section id="s-vai" role="tabpanel" aria-label="Vai a"><div id="places"></div></section>
+    <section id="s-info" role="tabpanel" aria-label="Info"><h3>Comandi</h3><p class="nota" id="aiuto"></p><h3>Il progetto e i crediti</h3><p class="nota">Rosolini 3D è alla <b>versione 0.2</b>: il paese è in costruzione. Strade, case e rilievo vengono da dati reali; molte facciate, alberi, auto e arredi sono verosimili, non copie esatte. È gratuito, indipendente e non è un sito del Comune. Gli abitanti sono inventati.</p>
     <p class="nota">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Overture Maps, Microsoft · Rilievo, strade e altezze <a href="https://www.sitr.regione.sicilia.it/licenza-duso/" target="_blank" rel="noopener">Regione Siciliana – SITR</a> · Confini Agenzia delle Entrate, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, rielaborati · Musica originale.</p>
-  </details>
+  </section>
+  </div>
 </aside>
 <dialog id="fumetto" aria-labelledby="detto">
   <button class="x" type="button" aria-label="Chiudi">×</button>
@@ -97,24 +76,16 @@
 </dialog>
 <div id="salto" role="status" hidden><strong></strong><span>Un attimo, ci stiamo arrivando…</span></div>
 <main id="start">
-  <div class="testa"><h1>Rosolini <sup>3D</sup></h1><p class="v">versione 0.1 · in costruzione</p></div>
-  <div id="scelte">
-    <fieldset data-k="personaggio"><legend>Chi sei</legend><button value="uomo">Uomo</button><button value="donna">Donna</button><button value="cane">Cane</button><button value="cavallo">Cavallo</button></fieldset>
-    <fieldset data-k="mezzo" data-se="mezzi"><legend>Come ti muovi</legend><button value="piedi">A piedi</button><button value="bici">Bicicletta</button><button value="monopattino">Monopattino</button><button value="cavallo">A cavallo</button><button value="auto">In auto</button></fieldset>
-    <fieldset data-k="autoTipo" data-se="auto"><legend>Che auto</legend><button value="utilitaria">Utilitaria</button><button value="berlina">Berlina</button><button value="suv">SUV</button><button value="furgone">Furgone</button><button value="ape">Ape</button></fieldset>
-    <fieldset data-k="autoColore" data-se="auto"><legend>Colore</legend></fieldset>
-    <fieldset data-k="vista"><legend>Visuale</legend><button value="terza">Da dietro</button><button value="prima">Con i tuoi occhi</button></fieldset>
-    <fieldset data-k="ora"><legend>Che momento è</legend><button value="giorno">Giorno</button><button value="tramonto">Tramonto</button><button value="notte">Notte</button><button value="scorre">Il tempo scorre</button></fieldset>
-  </div>
+  <div class="testa"><h1>Rosolini <sup>3D</sup></h1><p class="v">versione 0.2 · in costruzione</p></div>
+  <div id="scelte"><div data-voci="personaggio razza mezzo autoTipo manto vista ora"></div><button id="ritocca" type="button">Colori, statura e altre impostazioni</button></div>
   <div class="piede">
     <div id="barra" role="progressbar" aria-label="Caricamento" aria-valuemin="0" aria-valuemax="100"><i></i></div>
     <p id="status" role="status">Preparo il paese…</p>
     <button id="entra" type="button" disabled>Ancora un momento…</button>
-    <p id="peso">Tutto si può cambiare anche dopo, dalle impostazioni.</p>
   </div>
 </main>
-<script type="module" src="codice/scelte-U7I7PRKX.js"></script>
-<script type="module" src="codice/main-G7UGS6F5.js"></script>
+<script type="module" src="codice/scelte-KXDF37RV.js"></script>
+<script type="module" src="codice/main-F3QLALXM.js"></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>
